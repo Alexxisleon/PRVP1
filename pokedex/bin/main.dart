@@ -3,55 +3,52 @@ import '../lib/pokedex.dart';
 import '../lib/pokemon.dart';
 import '../lib/subclasses.dart';
 
-void realizarBatalha(Pokemon atacante, Pokemon defensor, Habilidade habilidade) {
-  habilidade.usar(atacante, defensor);
-  print(
-    '${atacante.nome} usou ${habilidade.nome}. HP restante de ${defensor.nome}: ${defensor.hpAtual}',
-  );
-
-  if (defensor.hpAtual == 0) {
-    print('${defensor.nome} foi derrotado.');
-  }
-}
-
-void exibirLista(String titulo, List<Pokemon> pokemons) {
+void mostrarLista(String titulo, List<Pokemon> pokemons) {
   print('\n$titulo');
 
   if (pokemons.isEmpty) {
-    print('Nenhum pokemon encontrado.');
+    print('Nenhum registro para mostrar.');
     return;
   }
 
   for (final pokemon in pokemons) {
-    print('- ${pokemon.nome} (#${pokemon.numero})');
+    print('${pokemon.numero} - ${pokemon.nome}');
   }
 }
 
+void executarTurno(Pokemon atacante, Pokemon defensor, Habilidade habilidade) {
+  final hpAntes = defensor.hpAtual;
+  habilidade.usar(atacante, defensor);
+
+  if (hpAntes == defensor.hpAtual) {
+    print('${atacante.nome} tentou usar ${habilidade.nome}, mas nada aconteceu.');
+  } else {
+    print(
+      '${atacante.nome} atacou com ${habilidade.nome}. ${defensor.nome} ficou com ${defensor.hpAtual} de HP.',
+    );
+  }
+
+  if (defensor.hpAtual == 0) {
+    print('${defensor.nome} nao consegue mais batalhar.');
+  }
+}
+
+void mostrarTitulo(String titulo) {
+  print('\n$titulo');
+}
+
 void main() {
-  final pokedex = Pokedex();
+  final minhaPokedex = Pokedex();
 
-  final charmander = PokemonFogo(
-    numero: 4,
-    nome: 'Charmander',
-    tipo: 'Fogo',
-    nivel: 15,
-    hpAtual: 39,
-    hpMaximo: 39,
-    capturado: false,
-    energia: 90,
-    proximaEvolucao: 'Charmeleon',
-    nivelEvolucao: 16,
-  );
-
-  final vulpix = PokemonFogo(
-    numero: 37,
-    nome: 'Vulpix',
-    tipo: 'Fogo',
-    nivel: 18,
-    hpAtual: 34,
-    hpMaximo: 38,
+  final pikachu = PokemonEletrico(
+    numero: 25,
+    nome: 'Pikachu',
+    tipo: 'Eletrico',
+    nivel: 22,
+    hpAtual: 35,
+    hpMaximo: 35,
     capturado: true,
-    energia: 70,
+    energia: 100,
   );
 
   final squirtle = PokemonAgua(
@@ -67,37 +64,50 @@ void main() {
     nivelEvolucao: 16,
   );
 
-  final psyduck = PokemonAgua(
-    numero: 54,
-    nome: 'Psyduck',
-    tipo: 'Agua',
-    nivel: 20,
-    hpAtual: 28,
-    hpMaximo: 50,
+  final charmander = PokemonFogo(
+    numero: 4,
+    nome: 'Charmander',
+    tipo: 'Fogo',
+    nivel: 15,
+    hpAtual: 39,
+    hpMaximo: 39,
     capturado: false,
-    energia: 65,
+    energia: 90,
+    proximaEvolucao: 'Charmeleon',
+    nivelEvolucao: 16,
   );
 
-  final pikachu = PokemonEletrico(
-    numero: 25,
-    nome: 'Pikachu',
+  final jolteon = PokemonEletrico(
+    numero: 135,
+    nome: 'Jolteon',
     tipo: 'Eletrico',
-    nivel: 22,
-    hpAtual: 35,
-    hpMaximo: 35,
-    capturado: true,
-    energia: 100,
+    nivel: 24,
+    hpAtual: 48,
+    hpMaximo: 65,
+    capturado: false,
+    energia: 85,
   );
 
-  final magnemite = PokemonEletrico(
-    numero: 81,
-    nome: 'Magnemite',
-    tipo: 'Eletrico',
-    nivel: 17,
-    hpAtual: 25,
+  final poliwag = PokemonAgua(
+    numero: 60,
+    nome: 'Poliwag',
+    tipo: 'Agua',
+    nivel: 12,
+    hpAtual: 26,
     hpMaximo: 40,
     capturado: false,
-    energia: 60,
+    energia: 58,
+  );
+
+  final growlithe = PokemonFogo(
+    numero: 58,
+    nome: 'Growlithe',
+    tipo: 'Fogo',
+    nivel: 19,
+    hpAtual: 42,
+    hpMaximo: 42,
+    capturado: true,
+    energia: 72,
   );
 
   final bulbasaur = Pokemon(
@@ -113,6 +123,17 @@ void main() {
     nivelEvolucao: 16,
   );
 
+  final magnemite = PokemonEletrico(
+    numero: 81,
+    nome: 'Magnemite',
+    tipo: 'Eletrico',
+    nivel: 17,
+    hpAtual: 25,
+    hpMaximo: 40,
+    capturado: false,
+    energia: 60,
+  );
+
   final eevee = Pokemon(
     numero: 133,
     nome: 'Eevee',
@@ -124,78 +145,82 @@ void main() {
     energia: 50,
   );
 
-  pokedex.adicionarPokemon(charmander);
-  pokedex.adicionarPokemon(vulpix);
-  pokedex.adicionarPokemon(squirtle);
-  pokedex.adicionarPokemon(psyduck);
-  pokedex.adicionarPokemon(pikachu);
-  pokedex.adicionarPokemon(magnemite);
-  pokedex.adicionarPokemon(bulbasaur);
-  pokedex.adicionarPokemon(eevee);
+  minhaPokedex.adicionarPokemon(pikachu);
+  minhaPokedex.adicionarPokemon(squirtle);
+  minhaPokedex.adicionarPokemon(charmander);
+  minhaPokedex.adicionarPokemon(jolteon);
+  minhaPokedex.adicionarPokemon(poliwag);
+  minhaPokedex.adicionarPokemon(growlithe);
+  minhaPokedex.adicionarPokemon(bulbasaur);
+  minhaPokedex.adicionarPokemon(magnemite);
+  minhaPokedex.adicionarPokemon(eevee);
 
   charmander.marcarComoVisto();
-  psyduck.marcarComoVisto();
+  poliwag.marcarComoVisto();
   magnemite.marcarComoVisto();
   eevee.marcarComoVisto();
+  jolteon.marcarComoVisto();
 
   charmander.marcarComoCapturado();
   pikachu.marcarComoCapturado();
-  psyduck.marcarComoCapturado();
+  poliwag.marcarComoCapturado();
 
-  vulpix.favoritar();
+  growlithe.favoritar();
   pikachu.favoritar();
   charmander.favoritar();
 
-  print('POKEDEX DART\n');
+  print('MINHA POKEDEX');
 
-  exibirLista('Todos os pokemons cadastrados:', pokedex.listarTodos());
-  exibirLista('Pokemons capturados:', pokedex.listarCapturados());
-  exibirLista('Pokemons do tipo Agua:', pokedex.listarPorTipo('agua'));
-  exibirLista('Pokemons acima do nivel 18:', pokedex.listarAcimaDoNivel(18));
-  exibirLista(
-    'Pokemons que podem evoluir agora:',
-    pokedex.listarQuePodemEvoluir(),
-  );
+  mostrarLista('Lista geral de pokemons:', minhaPokedex.listarTodos());
+  mostrarLista('Pokemons ja capturados:', minhaPokedex.listarCapturados());
+  mostrarLista('Pokemons do tipo eletrico:', minhaPokedex.listarPorTipo('ELETRICO'));
+  mostrarLista('Pokemons acima do nivel 17:', minhaPokedex.listarAcimaDoNivel(17));
+  mostrarLista('Pokemons prontos para evoluir:', minhaPokedex.listarQuePodemEvoluir());
 
   charmander.subirNivel(1);
-  final evoluiu = charmander.evoluir();
-  print('\nEvolucao do Charmander: ${evoluiu ? 'realizada' : 'nao realizada'}');
+  final conseguiuEvoluir = charmander.evoluir();
+  mostrarTitulo('Evolucao');
+  print(
+    conseguiuEvoluir
+        ? 'Charmander evoluiu para ${charmander.nome}.'
+        : 'Charmander ainda nao pode evoluir.',
+  );
   print(charmander.exibirFicha());
 
   final choqueDoTrovao = ChoqueDoTrovao();
   final jatoDAgua = JatoDAgua();
   final lancaChamas = LancaChamas();
 
-  print('\nBatalhas');
-  realizarBatalha(pikachu, squirtle, choqueDoTrovao);
-  realizarBatalha(charmander, bulbasaur, lancaChamas);
-  realizarBatalha(squirtle, charmander, jatoDAgua);
+  mostrarTitulo('Simulacao de batalhas');
+  executarTurno(jolteon, squirtle, choqueDoTrovao);
+  executarTurno(charmander, bulbasaur, lancaChamas);
+  executarTurno(squirtle, charmander, jatoDAgua);
 
-  final comHpBaixo = pokedex
+  final comHpBaixo = minhaPokedex
       .listarTodos()
       .where((pokemon) => pokemon.hpAtual < 30)
       .toList();
-  exibirLista('Pokemons com HP abaixo de 30:', comHpBaixo);
+  mostrarLista('Pokemons com HP menor que 30:', comHpBaixo);
 
-  final ordenadosPorNome = pokedex.listarTodos()
+  final ordenadosPorNome = minhaPokedex.listarTodos()
     ..sort((a, b) => a.nome.compareTo(b.nome));
-  exibirLista('Pokemons em ordem alfabetica:', ordenadosPorNome);
+  mostrarLista('Pokemons em ordem alfabetica:', ordenadosPorNome);
 
-  final ordenadosPorNivel = pokedex.listarTodos()
+  final ordenadosPorNivel = minhaPokedex.listarTodos()
     ..sort((a, b) => b.nivel.compareTo(a.nivel));
-  exibirLista('Pokemons por nivel decrescente:', ordenadosPorNivel);
+  mostrarLista('Pokemons do maior nivel para o menor:', ordenadosPorNivel);
 
-  final favoritos = pokedex
+  final favoritos = minhaPokedex
       .listarTodos()
       .where((pokemon) => pokemon.favorito)
       .toList();
-  exibirLista('Pokemons favoritos:', favoritos);
+  mostrarLista('Pokemons marcados como favoritos:', favoritos);
 
-  print('\nEstatisticas finais');
-  print('Total de pokemons: ${pokedex.totalPokemons()}');
-  print('Quantidade por tipo: ${pokedex.quantidadePorTipo()}');
-  print('Media de nivel: ${pokedex.mediaDeNivel().toStringAsFixed(2)}');
+  mostrarTitulo('Resumo final');
+  print('Total cadastrado: ${minhaPokedex.totalPokemons()}');
+  print('Quantidade por tipo: ${minhaPokedex.quantidadePorTipo()}');
+  print('Media dos niveis: ${minhaPokedex.mediaDeNivel().toStringAsFixed(2)}');
   print(
-    'Percentual de capturados: ${pokedex.percentualCapturados().toStringAsFixed(2)}%',
+    'Percentual capturado: ${minhaPokedex.percentualCapturados().toStringAsFixed(2)}%',
   );
 }

@@ -3,47 +3,18 @@ import 'pokemon.dart';
 class Pokedex {
   final List<Pokemon> _pokemons = [];
 
-  void adicionarPokemon(Pokemon pokemon) {
-    final numeroExiste = _pokemons.any((item) => item.numero == pokemon.numero);
-
-    if (!numeroExiste) {
-      _pokemons.add(pokemon);
-    }
-  }
-
-  bool removerPokemonPorNumero(int numero) {
-    final indice = _pokemons.indexWhere((pokemon) => pokemon.numero == numero);
-
-    if (indice == -1) {
-      return false;
-    }
-
-    _pokemons.removeAt(indice);
-    return true;
-  }
-
-  Pokemon? buscarPorNumero(int numero) {
-    for (final pokemon in _pokemons) {
-      if (pokemon.numero == numero) {
-        return pokemon;
-      }
-    }
-
-    return null;
-  }
-
   List<Pokemon> listarTodos() {
     return List.from(_pokemons);
-  }
-
-  List<Pokemon> listarCapturados() {
-    return _pokemons.where((pokemon) => pokemon.capturado).toList();
   }
 
   List<Pokemon> listarPorTipo(String tipo) {
     return _pokemons
         .where((pokemon) => pokemon.tipo.toLowerCase() == tipo.toLowerCase())
         .toList();
+  }
+
+  List<Pokemon> listarCapturados() {
+    return _pokemons.where((pokemon) => pokemon.capturado).toList();
   }
 
   List<Pokemon> listarAcimaDoNivel(int nivelMinimo) {
@@ -63,6 +34,35 @@ class Pokedex {
 
   int totalPokemons() {
     return _pokemons.length;
+  }
+
+  void adicionarPokemon(Pokemon pokemon) {
+    final numeroExiste = _pokemons.any((item) => item.numero == pokemon.numero);
+
+    if (!numeroExiste) {
+      _pokemons.add(pokemon);
+    }
+  }
+
+  Pokemon? buscarPorNumero(int numero) {
+    for (final pokemon in _pokemons) {
+      if (pokemon.numero == numero) {
+        return pokemon;
+      }
+    }
+
+    return null;
+  }
+
+  bool removerPokemonPorNumero(int numero) {
+    final indice = _pokemons.indexWhere((pokemon) => pokemon.numero == numero);
+
+    if (indice == -1) {
+      return false;
+    }
+
+    _pokemons.removeAt(indice);
+    return true;
   }
 
   Map<String, int> quantidadePorTipo() {
